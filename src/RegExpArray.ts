@@ -1,4 +1,9 @@
 /**
+ * 静的メソッドに渡せる正規表現パターン（単一または配列）
+ */
+export type RegExpPatterns = RegExp | string | Array<RegExp | string>;
+
+/**
  * 処理名: 正規表現配列クラス
  * 
  * 処理概要:
@@ -40,11 +45,14 @@ export class RegExpArray {
      * @returns RegExpArrayインスタンス
      */
     constructor(patternList?: RegExp | string | Array<string> | Array<RegExp | string | Array<string>>) {
-        const _patternList = (!patternList) 
-            ? [] 
-            : (!Array.isArray(patternList)) 
-                ? [patternList] 
-                : patternList;
+        let _patternList: Array<RegExp | string | Array<string>>;
+        if (!patternList) {
+            _patternList = [];
+        } else if (!Array.isArray(patternList)) {
+            _patternList = [patternList];
+        } else {
+            _patternList = patternList;
+        }
         
         this.regExpInstanceList = _patternList.map((pattern) => {
             if (pattern instanceof RegExp) {
@@ -159,9 +167,9 @@ export class RegExpArray {
      * @param string - マッチング対象の文字列
      * @param regexps - 正規表現パターン（単一または配列）、nullの場合はnullを返す
      * @returns マッチ結果の二次元配列、またはnull
-     * @throws エラーが発生した場合は例外を投げる
+     * @throws {Error} エラーが発生した場合は例外を投げる
      */
-    static matchAll(string: string, regexps: RegExp | string | Array<RegExp | string> | null): Array<Array<string>> | null {
+    static matchAll(string: string, regexps: RegExpPatterns | null): Array<Array<string>> | null {
         if (regexps === null) return null;
         const _regexps = (!Array.isArray(regexps)) ? [regexps] : regexps;
         return _regexps.reduce((previousValue, regexp) => {
@@ -183,9 +191,9 @@ export class RegExpArray {
      * @param string - マッチング対象の文字列
      * @param regexps - 正規表現パターン（単一または配列）、nullの場合はnullを返す
      * @returns マッチ結果の配列、またはnull
-     * @throws エラーが発生した場合は例外を投げる
+     * @throws {Error} エラーが発生した場合は例外を投げる
      */
-    static firstMatch(string: string, regexps: RegExp | string | Array<RegExp | string> | null): RegExpExecArray | null {
+    static firstMatch(string: string, regexps: RegExpPatterns | null): RegExpExecArray | null {
         if (regexps === null) return null;
         const _regexps = (!Array.isArray(regexps)) ? [regexps] : regexps;
         for (const regexp of _regexps) {
@@ -210,7 +218,7 @@ export class RegExpArray {
      * @param regexps - 正規表現パターン（単一または配列）
      * @returns マッチする場合true、しない場合false
      */
-    static test(string: string, regexps: RegExp | string | Array<RegExp | string> | null): boolean {
+    static test(string: string, regexps: RegExpPatterns | null): boolean {
         return RegExpArray.firstMatch(string, regexps) !== null;
     }
 }

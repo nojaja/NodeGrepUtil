@@ -36,7 +36,7 @@ export class BufferPatternMatcher {
      * @param buffer - 比較対象のバッファ
      * @param patterns - マッチング対象のバッファパターンの配列
      * @returns マッチした場合true、マッチしない場合false、patternsがnullの場合null
-     * @throws エラーが発生した場合は例外を投げる
+     * @throws {Error} エラーが発生した場合は例外を投げる
      */
     compareBuf(buffer: Buffer, patterns: Array<Buffer> | null): boolean | null {
         try {
@@ -44,7 +44,7 @@ export class BufferPatternMatcher {
             
             for (const pattern of patterns) {
                 if (pattern.length <= buffer.length && 
-                    pattern.compare(buffer.slice(0, pattern.length)) === 0) {
+                    pattern.compare(buffer.subarray(0, pattern.length)) === 0) {
                     return true;
                 }
             }

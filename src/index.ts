@@ -13,3 +13,4 @@ import { RegExpArray } from './RegExpArray';
 import { BufferPatternMatcher } from './BufferPatternMatcher';
 
 export { RegExpArray, BufferPatternMatcher };
+export type { RegExpPatterns } from './RegExpArray';
